@@ -51,21 +51,21 @@ execution:
 		For example: log4legal.test.print_mask=0xffffffff.
 
 	This allows to use the same configuration file for different behaviors depending on indicated 
-	in the instruction l4_linit.
+	in the instruction l4l_init.
 	
-[7] It is a statement of the type printf with three parameters:
+[7] It is a printf style statement with three parameters:
 
-	Param #1 Mascara -> This field replaces the parameter level of traces of other libraries
+	Param #1 Mask -> This field replaces the parameter level of traces of other libraries
 	and its meaning is as follows; is a logical AND with the configured value
 	in the config file (log.cfg in our case) for the configuration variable
 	log4legal.test.printmask=0xffffffff and if the result is different from 0 the trace is displayed,
 	otherwise it is ignored.
 
 	This allows you to have different level of traces for different environments: development, testing
-	or production... or any use that you can think of this capability. Esta misma mascara es la usada 
-	para la sincronización con en volcado a disco; parametros de configuración fsync + flush.
+	or production... or any use that you can think of this capability. The same mask is used to 
+        sync the dump to disc (see config parameter _flush_mask_).
 	
-	Param #2 Format -> L4L_MSJ_Comentar is predefined (you can predefine all want of them) with the 
+	Param #2 Format -> L4L_MSJ_Comentar is predefined (you can pre-define all want of them) with the 
 	following value in l4lcompcfg.h:
 
 		#define L4L_MSJ_Comentar ">%s< MSJ-Comentar: %%s",L4L_HASH
@@ -99,31 +99,30 @@ Where <sub> is the value that the user decides to and that should be taken into 
 After using log4legal. And <variable> is the ability of configurable log4legal in This file. Its possible 
 values are:
 
-	flush_mask: flush + fsync mas to configure the momento of the dump to disk.
-	print_mask: Mask to decide if the trace is registered or not.
-	hash_mask: Mask to decide if the hash is registered or not.
-	buffsize: Buffer size.
-	bufftype: Buffer type. Posible values:
-		_IOFBF: fully buffered. 
-		_IOLBF: line buffered. 
-		_IONBF: unbuffered. 
-	rotation.size: Max file size (in bytes) before rotate. 
-	rotation.seconds: Max time (in seconds) Before rotate.
-	compile.timestamp.url: Time server to negotiate a timestamp for the sign. Ej. http://www.originstamp.org/api/stamps, uncentralized timestamp descentralizada from bitcoin net.
-	timestamp.token: Required (in most of cases) as a param for times server. It is a token Ej. 854081b6dad0c28adcd2f1907f012e3f.
-	pki.public: path to public digital certificate. Format accepted: .crt
-	pki.private: path to private file key. Format accepted: .cer.
-	pki.hash.method: Posible values: md2, md4, md5, sha, sha1, sha224, sha256, sha384, sha512, dss1, mdc2 y ripemd160.
-	pki.hash.length: The length of the hash value that you must report in the trace. Ej 10.
+ 	flush_mask: flush + fsync mask to configure the moment of the dump to disk.
+ 	print_mask: Mask to decide if the trace is registered or not.
+ 	hash_mask: Mask to decide if the hash is registered or not.
+ 	buffsize: Buffer size.
+ 	bufftype: Buffer type. Posible values:
+ 		_IOFBF: fully buffered. 
+ 		_IOLBF: line buffered. 
+ 		_IONBF: unbuffered. 
+ 	rotation.size: Max file size (in bytes) before rotate. 
+ 	rotation.seconds: Max time (in seconds) Before rotate.
+ 	compile.timestamp.url: Time server to negotiate a timestamp for the sign. Ej. http://www.originstamp.org/api/stamps, uncentralized timestamp descentralizada from bitcoin net.
+ 	timestamp.token: Required (in most of cases) as a param for times server. It is a token Ej. 854081b6dad0c28adcd2f1907f012e3f.
+ 	pki.public: path to public digital certificate. Format accepted: .crt
+ 	pki.private: path to private file key. Format accepted: .cer.
+ 	pki.hash.method: Posible values: md2, md4, md5, sha, sha1, sha224, sha256, sha384, sha512, dss1, mdc2 y ripemd160.
+ 	pki.hash.length: The length of the hash value that you must report in the trace. Ej 10.
 
-PROPOSED EXAMPLE RESULT
------------------------
+## PROPOSED EXAMPLE RESULT
 
 If is defined this macro in l4lcompcfg.h before compile:
 
 	#define L4L_FILE_NAME "%s/nombre_%s_%ld.log",getenv("L4L_LOG_PATH"),l4l_now("%Y%m%d_%H%M%S"),getpid()
 
-and defined the environmet variable L4L_LOG_PATH whith the value "/tmp" you will obtain a file like this:
+and defined the environmet variable L4L_LOG_PATH with the value "/tmp" you will obtain a file like this:
 nombre_20150813_130943_34620.log
 
 And the content of it will be a single line of logs between all lines of header and end. Something similar to this:
@@ -155,5 +154,5 @@ _>d997654e94< ffffffff 1439464186 [l4l.c:223] MSJ-Comentar: Timestamp: {"hash_sh
 I agree, it is hard to use this tool, but the benefits achieved are the best if you are looking for is 
 performance and legality.
 
-Contact me (jaortizbgmail.com) and I will be happy to answer any questions you may have, so if you want 
+Contact me (jaortizb@gmail.com) and I will be happy to answer any questions you may have, so if you want 
 to participate in the project as if you've seen interest to include it in your systems.
