@@ -1,3 +1,5 @@
+## What Log4Legal is?
+
 **Log4Legal is a tool that allows you to generate a library for records of logs allowing signatures at the register lines and subsequently used for legal purposes and operational security in the company.**
 
 In addition, the Log4Legal performance is extraordinary (better than any of his)
@@ -20,16 +22,16 @@ greater (or not) than others achieved with a functions based version rather than
 ## What does the "_Hello world!_" registration looks like?. 
 The source that would achieve this feat would be the following:
 
-_1 #include <string.h>_
-_2 #include <stdio.h>_
-_3 #include "l4l.h"_
-_4 int main(int argc, char **argv) {_
-_5	int rc;_
-_6	rc = l4l_init("log.cfg","test",argc,argv);_
-_7	l4l_printf(0xFFFFFFFF,L4L_MSJ_Comentar,"Hola Mundo!");_
-_8	l4l_end();_
-_9	return(0);_
-_}_
+1. `#include <string.h>`
+2. `#include <stdio.h>`
+3. `#include "l4l.h"`
+4. `int main(int argc, char **argv) {`
+5. `     int rc;`
+6. `     rc = l4l_init("log.cfg","test",argc,argv);`
+7. `     l4l_printf(0xFFFFFFFF,L4L_MSJ_Comentar,"Hola Mundo!");`
+8. `     l4l_end();`
+9. `     return(0);`
+10.`}`
 
 [3] Necessary to include the capabilities of log4legal.
 [5] Resource id for log4legal code.
@@ -85,7 +87,7 @@ execution:
 	Param #3  -> list of values to be inserted in the printf style format and if the defined format
 	is correct.
 
-[7] It free log4legal reserved resources.
+[8] It free log4legal reserved resources.
 
 ## CONFIG FILE OPTIONS
 
@@ -126,22 +128,29 @@ nombre_20150813_130943_34620.log
 
 And the content of it will be a single line of logs between all lines of header and end. Something similar to this:
 
-MSJ-Version: L4L v.0.3 Copyright (c) 2015 Jose Antonio Ortiz <jaortizb@gmail.com>
-MSJ-License: This software is released under the LGPL 2.1 license, see the LICENSE file.
-MSJ-Log: Log File Name /tmp/nombre_20150813_130943_34620.log
-MSJ-Bin: Binary file >./test<
-MSJ-Def: L4L_ROTATION: YES
-MSJ-Def: L4L_HASH_METHOD: sha1
-MSJ-Cfg: print_mask=0xffffffff, hash_mask=0xffffffff, sync_mask=0x0,flush_mask=0x0
-MSJ-Cfg: buffsize=4098, bufftype=_IOFBF, max_size=5000000, max_seconds=3600
->3218575d1f< ffffffff 1439464184 [l4l.c:326] README_TEST: Timestamp: {"hash_sha256":"6e2f137e5d3ba780ee3298c5da6a5ac269c99560eaa372bb06a5e6e15b8c6a99","created_at":"2015-08-13T11:09:54.900Z","updated_at":"2015-08-13T11:09:54.900Z","submitted_at":null,"title":"L4L_Init"}
->fdfc9a5769< ffffffff 1439464184 [test.c:9] README_TEST: Hello World! - 1 - 0.5
->d997654e94< ffffffff 1439464186 [l4l.c:223] README_TEST: Timestamp: {"hash_sha256":"3ef1cc54951ce7b2b86758fdeaed7cefc12e27ebaa01e0558242404c37e17abc","created_at":"2015-08-13T11:09:56.792Z","updated_at":"2015-08-13T11:09:56.792Z","submitted_at":null,"title":"L4L_Close"}
+_MSJ-Version: L4L v.0.3 Copyright (c) 2015 Jose Antonio Ortiz <jaortizb@gmail.com>_
 
-If you investigate the executed code you can find many more configuration options that allow you to customize your traces.
+_MSJ-License: This software is released under the LGPL 2.1 license, see the LICENSE file._
 
-PLEASE CONTACT US
------------------
+_MSJ-Log: Log File Name /tmp/nombre_20150813_130943_34620.log_
+
+_MSJ-Bin: Binary file >./test<_
+
+_MSJ-Def: L4L_ROTATION: YES_
+
+_MSJ-Def: L4L_HASH_METHOD: sha1_
+
+_MSJ-Cfg: print_mask=0xffffffff, hash_mask=0xffffffff, sync_mask=0x0,flush_mask=0x0_
+
+_MSJ-Cfg: buffsize=4098, bufftype=_IOFBF, max_size=5000000, max_seconds=3600_
+
+_>3218575d1f< ffffffff 1439464184 [l4l.c:326] MSJ-Comentar: Timestamp: {"hash_sha256":"6e2f137e5d3ba780ee3298c5da6a5ac269c99560eaa372bb06a5e6e15b8c6a99","created_at":"2015-08-13T11:09:54.900Z","updated_at":"2015-08-13T11:09:54.900Z","submitted_at":null,"title":"L4L_Init"}_
+
+_>fdfc9a5769< ffffffff 1439464184 [test.c:9] README_TEST: Hello World! - 1 - 0.5_
+
+_>d997654e94< ffffffff 1439464186 [l4l.c:223] MSJ-Comentar: Timestamp: {"hash_sha256":"3ef1cc54951ce7b2b86758fdeaed7cefc12e27ebaa01e0558242404c37e17abc","created_at":"2015-08-13T11:09:56.792Z","updated_at":"2015-08-13T11:09:56.792Z","submitted_at":null,"title":"L4L_Close"}_
+
+## PLEASE CONTACT US
 
 I agree, it is hard to use this tool, but the benefits achieved are the best if you are looking for is 
 performance and legality.
